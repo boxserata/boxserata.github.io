@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ata Lotfipour — عطا لطفی‌پور | Mechatronics × Code × AI</title>
+<meta name="description" content="Trilingual interactive resume of Ata Lotfipour — mechatronics technician, builder of AI bots, 3D simulations and network tools. FA / EN / TR.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800;900&family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --hue:36; --spin:26s;
+  --bg:#0a0c10; --bg2:#10141c; --card:rgba(255,255,255,.045);
+  --ink:#f2efe9; --mut:#a7adb8; --line:rgba(255,255,255,.11);
+  --acc:hsl(var(--hue) 95% 58%); --acc2:hsl(calc(var(--hue) + 130) 85% 55%);
+  --glow:hsl(var(--hue) 95% 58% / .35);
+}
+body.light{--bg:#f4f1ea;--bg2:#ece7db;--card:rgba(20,20,30,.05);--ink:#16181d;--mut:#565d6a;--line:rgba(20,20,30,.14)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Vazirmatn','Space Grotesk',system-ui,sans-serif;overflow-x:hidden;transition:background .5s,color .5s}
+::selection{background:var(--acc);color:#111}
+/* textures: blueprint grid + film grain + aurora */
+.grid-bg{position:fixed;inset:0;z-index:-3;background:
+  linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;opacity:.35;mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%)}
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.aurora{position:fixed;inset:-20%;z-index:-2;pointer-events:none;filter:blur(90px);opacity:.55;
+  background:radial-gradient(38% 32% at 18% 12%,var(--glow),transparent 70%),radial-gradient(34% 30% at 85% 8%,hsl(calc(var(--hue) + 130) 85% 55% / .28),transparent 70%),radial-gradient(30% 26% at 60% 95%,hsl(calc(var(--hue) + 260) 80% 60% / .18),transparent 70%);
+  animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(3%,2%) scale(1.06) rotate(2deg)}}
+#net{position:fixed;inset:0;z-index:-1;opacity:.5}
+#cursor{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,var(--glow),transparent 65%);transform:translate(-50%,-50%);mix-blend-mode:screen;opacity:.5}
+/* nav */
+nav{position:fixed;top:14px;inset-inline:14px;z-index:50;display:flex;align-items:center;gap:14px;
+  padding:10px 16px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px)}
+.logo{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.05rem;letter-spacing:.5px}
+.logo b{color:var(--acc)}
+.navlinks{display:flex;gap:18px;margin-inline-start:auto;font-size:.92rem}
+.navlinks a{color:var(--mut);text-decoration:none;transition:.25s}
+.navlinks a:hover{color:var(--acc)}
+.langs{display:flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:3px}
+.langs button{border:0;background:transparent;color:var(--mut);font:inherit;font-size:.8rem;font-weight:700;padding:5px 11px;border-radius:999px;cursor:pointer;transition:.25s}
+.langs button.on{background:var(--acc);color:#141414}
+@media(max-width:760px){.navlinks{display:none}}
+main{max-width:1180px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+section{padding:96px 0 10px}
+.kicker{font-family:'JetBrains Mono',monospace;color:var(--acc);font-size:.82rem;letter-spacing:3px;text-transform:uppercase}
+h2{font-size:clamp(1.9rem,4.5vw,2.9rem);font-weight:900;line-height:1.15;margin:10px 0 14px}
+.sub{color:var(--mut);max-width:640px;line-height:1.9}
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:120px;position:relative}
+.status{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.85rem;color:var(--mut);width:fit-content;background:var(--card)}
+.dot{width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font-size:clamp(3rem,10vw,7.2rem);font-weight:900;line-height:1.02;margin:22px 0 6px}
+h1 .grad{background:linear-gradient(100deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:clamp(1.15rem,3vw,1.7rem);font-weight:600;color:var(--mut)}
+.role .typed{color:var(--ink);border-bottom:3px solid var(--acc)}
+.lead{max-width:680px;line-height:2;color:var(--mut);margin-top:20px;font-size:1.05rem}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:999px;font-weight:800;text-decoration:none;transition:.3s;border:1px solid var(--line);color:var(--ink);background:var(--card);cursor:pointer;font:inherit}
+.btn.primary{background:linear-gradient(100deg,var(--acc),var(--acc2));color:#121212;border:0;box-shadow:0 12px 34px -10px var(--glow)}
+.btn:hover{transform:translateY(-3px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:56px}
+.stat{border:1px solid var(--line);border-radius:20px;padding:20px;background:var(--card);backdrop-filter:blur(8px)}
+.stat b{font-size:2rem;font-family:'Space Grotesk',sans-serif;display:block}
+.stat span{color:var(--mut);font-size:.88rem}
+.gears{position:absolute;inset-inline-end:-40px;top:110px;width:min(430px,60vw);opacity:.9;pointer-events:none}
+.gear{transform-origin:center;animation:spin var(--spin) linear infinite}
+.gear.rev{animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.gears{opacity:.28}}
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;margin-top:70px;direction:ltr;
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;gap:44px;width:max-content;animation:mq 30s linear infinite;font-family:'JetBrains Mono',monospace;font-size:.95rem;color:var(--mut);white-space:nowrap}
+.track i{color:var(--acc);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* bento + cards */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:36px}
+.card{grid-column:span 2;border:1px solid var(--line);border-radius:24px;padding:28px;background:var(--card);backdrop-filter:blur(10px);position:relative;overflow:hidden;transition:transform .35s,border-color .35s;transform-style:preserve-3d}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--glow),transparent 45%);opacity:0;transition:.35s;pointer-events:none}
+.card:hover::before{opacity:.55}
+.card:hover{border-color:var(--acc)}
+.card.wide{grid-column:span 4}.card.half{grid-column:span 3}
+@media(max-width:860px){.card,.card.wide,.card.half{grid-column:span 6}}
+.card .ico{font-size:1.9rem}
+.card h3{font-size:1.25rem;margin:12px 0 8px}
+.card p{color:var(--mut);line-height:1.95;font-size:.97rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.83rem;font-family:'JetBrains Mono',monospace;background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.chip.hot{border-color:var(--acc);color:var(--acc)}
+/* skills */
+.skill{margin-top:18px}
+.skill label{display:flex;justify-content:space-between;font-size:.95rem;margin-bottom:7px}
+.skill label span{color:var(--mut);font-family:'JetBrains Mono',monospace;font-size:.82rem}
+.bar{height:9px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+/* projects */
+.proj{display:flex;flex-direction:column}
+.proj .lang{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--acc2);letter-spacing:1.5px;text-transform:uppercase}
+.proj a{margin-top:auto;padding-top:18px;color:var(--acc);font-weight:800;text-decoration:none}
+.proj a:hover{text-decoration:underline}
+/* timeline */
+.tl{margin-top:40px;border-inline-start:2px dashed var(--line);padding-inline-start:30px;display:grid;gap:34px}
+.tl div{position:relative}
+.tl div::before{content:"";position:absolute;inset-inline-start:-39px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.tl time{font-family:'JetBrains Mono',monospace;color:var(--acc);font-size:.85rem}
+.tl h3{margin:4px 0 6px;font-size:1.15rem}
+.tl p{color:var(--mut);line-height:1.9;max-width:680px}
+/* control panel */
+.panel{border:1px solid var(--acc);border-radius:26px;padding:30px;background:linear-gradient(140deg,var(--card),transparent);margin-top:36px}
+.panel .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px;margin-top:20px}
+.panel label{font-size:.92rem;color:var(--mut);display:grid;gap:10px}
+input[type=range]{accent-color:var(--acc);width:100%}
+.term{background:#0b0e13;color:#9fe8b1;border:1px solid var(--line);border-radius:18px;padding:20px;font-family:'JetBrains Mono',monospace;font-size:.88rem;line-height:1.9;direction:ltr;text-align:left;overflow:auto}
+.term .p{color:var(--acc)}
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+footer{padding:90px 0 46px;text-align:center}
+footer .big{font-size:clamp(2rem,6vw,4rem);font-weight:900;line-height:1.2}
+footer p{color:var(--mut);margin:16px auto 28px;max-width:560px;line-height:1.95}
+.small{color:var(--mut);font-size:.85rem;margin-top:44px;font-family:'JetBrains Mono',monospace}
+@media print{nav,.panel,#cursor,.cta{display:none}body{background:#fff;color:#111}section{padding:30px 0}}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div><div class="aurora"></div><canvas id="net"></canvas><div class="grain"></div><div id="cursor"></div>
+
+<nav>
+  <div class="logo">ATA<b>//</b>LAB</div>
+  <div class="navlinks">
+    <a href="#about" data-i="n_about"></a><a href="#skills" data-i="n_skills"></a>
+    <a href="#journey" data-i="n_journey"></a>
+    <a href="#contact" data-i="n_contact"></a>
+  </div>
+  <div class="langs">
+    <button data-lang="fa" class="on">فارسی</button>
+    <button data-lang="en">EN</button>
+    <button data-lang="tr">TR</button>
+  </div>
+</nav>
+
+<main>
+<!-- HERO -->
+<header class="hero">
+  <svg class="gears" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+    <g class="gear" style="transform-origin:150px 150px">
+      <circle cx="150" cy="150" r="96" stroke="var(--acc)" stroke-width="26" stroke-dasharray="26 17" opacity=".85"/>
+      <circle cx="150" cy="150" r="58" stroke="var(--line)" stroke-width="2"/>
+      <circle cx="150" cy="150" r="16" fill="var(--acc)"/>
+    </g>
+    <g class="gear rev" style="transform-origin:298px 268px">
+      <circle cx="298" cy="268" r="62" stroke="var(--acc2)" stroke-width="20" stroke-dasharray="20 14" opacity=".8"/>
+      <circle cx="298" cy="268" r="10" fill="var(--acc2)"/>
+    </g>
+    <circle cx="150" cy="150" r="132" stroke="var(--line)" stroke-dasharray="3 9"/>
+  </svg>
+  <div class="status"><span class="dot"></span><span data-i="status"></span></div>
+  <h1><span data-i="name1"></span><br><span class="grad" data-i="name2"></span></h1>
+  <p class="role"><span data-i="iam"></span> <span class="typed" id="typed"></span></p>
+  <p class="lead" data-i="lead"></p>
+  <div class="cta">
+    <a class="btn primary" href="#journey" data-i="cta1"></a>
+    <a class="btn" href="https://github.com/boxserata" target="_blank" rel="noopener">GitHub ↗</a>
+    <button class="btn" onclick="window.print()" data-i="cta3"></button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b><span class="count" data-to="5">0</span>+</b><span data-i="s1"></span></div>
+    <div class="stat"><b><span class="count" data-to="3">0</span></b><span data-i="s2"></span></div>
+    <div class="stat"><b>⚙️</b><span data-i="s3"></span></div>
+    <div class="stat"><b>🌐</b><span data-i="s4"></span></div>
+  </div>
+  <div class="marquee"><div class="track" id="track"></div></div>
+</header>
+
+<!-- ABOUT -->
+<section id="about" class="rv">
+  <p class="kicker">01 — <span data-i="n_about"></span></p>
+  <h2 data-i="about_h"></h2>
+  <p class="sub" data-i="about_p"></p>
+  <div class="bento">
+    <article class="card wide tilt"><div class="ico">⚙️</div><h3 data-i="a1h"></h3><p data-i="a1p"></p>
+      <div class="chips"><span class="chip hot">Mechatronics</span><span class="chip">Sensors</span><span class="chip">Control</span><span class="chip">Tinkercad</span><span class="chip">Autodesk</span></div></article>
+    <article class="card tilt"><div class="ico">📍</div><h3 data-i="a2h"></h3><p data-i="a2p"></p></article>
+    <article class="card tilt"><div class="ico">🎓</div><h3 data-i="a3h"></h3><p data-i="a3p"></p></article>
+    <article class="card tilt"><div class="ico">🧠</div><h3 data-i="a4h"></h3><p data-i="a4p"></p></article>
+    <article class="card tilt"><div class="ico">🌍</div><h3 data-i="a5h"></h3><p data-i="a5p"></p></article>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="rv">
+  <p class="kicker">02 — <span data-i="n_skills"></span></p>
+  <h2 data-i="sk_h"></h2>
+  <p class="sub" data-i="sk_p"></p>
+  <div class="bento">
+    <article class="card half">
+      <div class="skill"><label>TypeScript / JavaScript <span>bots · web</span></label><div class="bar"><i data-w="82"></i></div></div>
+      <div class="skill"><label>HTML · CSS · Three.js <span>3D · UI</span></label><div class="bar"><i data-w="80"></i></div></div>
+      <div class="skill"><label>Python <span>automation · network</span></label><div class="bar"><i data-w="72"></i></div></div>
+      <div class="skill"><label>PHP <span>bots · backend</span></label><div class="bar"><i data-w="60"></i></div></div>
+      <div class="skill"><label>Mechatronics <span>hardware · control</span></label><div class="bar"><i data-w="78"></i></div></div>
+    </article>
+    <article class="card half"><div class="ico">🛠️</div><h3 data-i="sk2h"></h3><p data-i="sk2p"></p>
+      <div class="chips">
+        <span class="chip hot">AI Agents</span><span class="chip hot">Telegram Bots</span><span class="chip">Git &amp; GitHub</span>
+        <span class="chip">Simulation</span><span class="chip">Network Failover</span><span class="chip">Prompt Engineering</span>
+        <span class="chip">3D Interfaces</span><span class="chip">Presentations</span><span class="chip">Research</span>
+      </div>
+      <h3 style="margin-top:26px" data-i="lang_h"></h3>
+      <div class="chips">
+        <span class="chip hot" data-i="lang1"></span><span class="chip" data-i="lang2"></span><span class="chip" data-i="lang3"></span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section id="languages" class="rv">
+  <p class="kicker">03 — <span data-i="lang_h"></span></p>
+  <h2 data-i="lg_h"></h2>
+  <p class="sub" data-i="lg_p"></p>
+  <div class="bento">
+    <article class="card tilt"><div class="ico">🇮🇷</div><h3 data-i="lg1h"></h3><p data-i="lg1p"></p>
+      <div class="skill"><label><span data-i="lg_level"></span><span>100%</span></label><div class="bar"><i data-w="100"></i></div></div></article>
+    <article class="card tilt"><div class="ico">🇬🇧</div><h3>English</h3><p data-i="lg2p"></p>
+      <div class="skill"><label><span data-i="lg_level"></span><span>—</span></label><div class="bar"><i data-w="45"></i></div></div></article>
+    <article class="card tilt"><div class="ico">🇹🇷</div><h3>Türkçe</h3><p data-i="lg3p"></p>
+      <div class="skill"><label><span data-i="lg_level"></span><span>—</span></label><div class="bar"><i data-w="35"></i></div></div></article>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey" class="rv">
+  <p class="kicker">04 — <span data-i="n_journey"></span></p>
+  <h2 data-i="j_h"></h2>
+  <div class="tl">
+    <div><time>🤖</time><h3 data-i="j1h"></h3><p data-i="j1p"></p></div>
+    <div><time>🧊</time><h3 data-i="j2h"></h3><p data-i="j2p"></p></div>
+    <div><time>🛡️</time><h3 data-i="j3h"></h3><p data-i="j3p"></p></div>
+    <div><time data-i="j4t"></time><h3 data-i="j4h"></h3><p data-i="j4p"></p></div>
+  </div>
+</section>
+
+<!-- LAB -->
+<section class="rv">
+
+  <div class="panel">
+    <p class="kicker">⚡ ATA CONTROL PANEL</p>
+    <h3 style="font-size:1.4rem;margin-top:8px" data-i="cp_h"></h3>
+    <p class="sub" data-i="cp_p"></p>
+    <div class="row">
+      <label><span data-i="cp1"></span><input type="range" id="hue" min="0" max="360" value="36"></label>
+      <label><span data-i="cp2"></span><input type="range" id="speed" min="4" max="60" value="26"></label>
+      <label><span data-i="cp3"></span><button class="btn" id="themeBtn" data-i="cp3b"></button></label>
+    </div>
+    <div class="term" style="margin-top:26px">
+      <span class="p">ata@tabriz</span>:~$ whoami<br>
+      → mechatronics × code × ai — builder mode: <b>ON</b><br>
+      <span class="p">ata@tabriz</span>:~$ ./next --goal<br>
+      → <span id="termGoal"></span><span id="caret">▌</span>
+    </div>
+  </div>
+</section>
+
+<footer id="contact" class="rv">
+  <p class="kicker">06 — <span data-i="n_contact"></span></p>
+  <p class="big" data-i="f_h"></p>
+  <p data-i="f_p"></p>
+  <div class="cta" style="justify-content:center">
+    <a class="btn primary" href="https://github.com/boxserata" target="_blank" rel="noopener">github.com/boxserata ↗</a>
+    <button class="btn" id="copyBtn" data-i="copy"></button>
+  </div>
+  <p class="small">© <span id="year"></span> Ata Lotfipour · Tabriz → the world · Built with ⚙️ + code · FA / EN / TR</p>
+</footer>
+</main>
+<script>
+const T = {
+fa:{dir:"rtl",n_about:"درباره من",n_skills:"مهارت‌ها",n_journey:"سوابق کاری",n_contact:"تماس",
+status:"تبریز، ایران · آماده همکاری و یادگیری",name1:"عطا",name2:"لطفی‌پور",iam:"من یک",
+roles:["تکنسین مکاترونیکم","سازنده بات‌های هوش مصنوعی‌ام","شبیه‌ساز سه‌بعدی می‌سازم","بین سخت‌افزار و کد پل می‌زنم"],
+lead:"کاردانی مکاترونیک دارم و در حوزه توسعه نرم‌افزار و هوش مصنوعی فعالیت می‌کنم؛ از ساخت بات و ایجنت هوشمند تا رابط‌های سه‌بعدی و ابزارهای شبکه. این رزومه تعاملی من است؛ جایی که چرخ‌دنده‌ها با کد می‌چرخند.",
+cta1:"سوابق کاری من ↓",cta3:"چاپ رزومه 🖨️",
+s1:"حوزه تخصصی",s2:"زبان همین سایت",s3:"کاردانی مکاترونیک",s4:"فارسی · انگلیسی · ترکی",
+about_h:"مکاترونیک در خونم، کد در دستم",about_p:"ترکیبی از ذهن فنیِ مکاترونیک و مهارت توسعه نرم‌افزار؛ در کارم روی ساخت راه‌حل‌های واقعی، خودکارسازی و سیستم‌های هوشمند تمرکز دارم.",
+a1h:"پایه فنی: مکاترونیک",a1p:"مدرک کاردانی مکاترونیک؛ آشنایی با سنسور، کنترل و سیستم‌های الکترومکانیکی و طراحی با ابزارهایی مثل Tinkercad و Autodesk. همین پایه است که نگاهم به نرم‌افزار را «سیستمی» کرده.",
+a2h:"پایگاه: تبریز",a2p:"در تبریز زندگی می‌کنم؛ شهری سرد، جدی و پر از آدم‌های فنی. از همین‌جا برای دنیا کد می‌زنم.",
+a3h:"در مسیر دانشگاه",a3p:"در فضای دانشگاهی تبریز فعالم؛ از ارائه گروهی «سرسختی» آنجلا داکورث در درس قوانین کسب‌وکار تا ارائه‌های تخصصی. قدم بعدی: کارشناسی در رشته‌ای فنی یا بازرگانی.",
+a4h:"ذهنیت: سازنده",a4p:"به‌جای حرف زدن درباره ایده‌ها، نمونه اولیه‌اش را می‌سازم و قدم‌به‌قدم بهترش می‌کنم؛ رویکردم در هر کاری همین است.",
+a5h:"نگاه بین‌المللی",a5p:"افقم فقط یک شهر نیست؛ تحصیل و کار در سطح بین‌المللی، از استانبول تا اروپا، بخشی از نقشه راه من است.",
+sk_h:"جعبه‌ابزار من",sk_p:"مهارت‌هایی که با پروژه واقعی ساخته شده‌اند، نه فقط با دیدن آموزش.",
+sk2h:"توانایی‌های کلیدی",sk2p:"طراحی و ساخت بات و ایجنت، رابط‌های سه‌بعدی تعاملی، خودکارسازی، تحقیق عمیق و ارائه حرفه‌ای فارسی راست‌چین.",
+lang_h:"زبان‌ها",lang1:"فارسی — زبان مادری",lang2:"English — در حال تقویت",lang3:"Türkçe — در مسیر یادگیری",
+
+j_h:"کارهایی که انجام داده‌ام",
+j1h:"توسعه بات و ایجنت هوش مصنوعی",j1p:"طراحی و توسعه بات‌های تلگرامی و دستیارهای هوشمند با TypeScript و PHP؛ از ایده تا نسخه قابل استفاده.",
+j2h:"رابط‌های سه‌بعدی و شبیه‌سازی",j2p:"ساخت رابط‌های تعاملی سه‌بعدی و شبیه‌ساز با Three.js و جاوااسکریپت برای نمایش و تجربه سیستم‌های پیچیده.",
+j3h:"ابزارهای شبکه و خودکارسازی",j3p:"توسعه ابزارهای پایتونی برای پایش و مدیریت شبکه، از جمله مدیریت Dual-WAN و سوئیچ خودکار مسیر بر اساس تأخیر.",
+j4t:"الان ← آینده",j4h:"ارائه و تحقیق دانشگاهی",j4p:"ارائه گروهی «سرسختی» آنجلا داکورث در درس قوانین کسب‌وکار و تهیه ارائه‌ها و اسناد حرفه‌ای فارسی راست‌چین. هدف بعدی: کارشناسی در رشته‌ای فنی یا بازرگانی.",
+
+lg_h:"زبان‌هایی که می‌دانم",lg_p:"فارسی زبان مادری‌ام است؛ انگلیسی و ترکی استانبولی را در مسیر یادگیری و تقویتم و مدرک زبان رسمی هنوز ندارم.",lg1h:"فارسی",lg1p:"زبان مادری — روان در گفتار، نوشتار و ارائه حرفه‌ای.",lg2p:"در حال تقویت برای تحصیل و کار بین‌المللی؛ بدون مدرک رسمی زبان.",lg3p:"ترکی استانبولی در مسیر یادگیری، با هدف ارتباط و کار در محیط ترکیه.",lg_level:"سطح",cp_h:"این سایت را خودت تنظیم کن",cp_p:"چون رزومه من نباید یک صفحه ثابت باشد؛ رنگ، سرعت چرخ‌دنده‌ها و حالت روشن/تاریک دست توست.",
+cp1:"🎨 رنگ انرژی سایت",cp2:"⚙️ سرعت چرخ‌دنده‌ها",cp3:"🌗 حالت نمایش",cp3b:"تغییر روشن / تاریک",
+goal:"کارشناسی + محصول واقعی + دنیای بزرگ‌تر",
+f_h:"بیایید چیزی بسازیم",f_p:"برای همکاری، پروژه، تحصیل یا حتی یک گپ فنی درباره مکاترونیک و هوش مصنوعی، در گیت‌هاب پیدایم می‌کنید.",
+copy:"کپی لینک گیت‌هاب"},
+en:{dir:"ltr",n_about:"About",n_skills:"Skills",n_journey:"Experience",n_contact:"Contact",
+status:"Tabriz, Iran · Open to collaboration & learning",name1:"Ata",name2:"Lotfipour",iam:"I am a",
+roles:["mechatronics technician","builder of AI bots","maker of 3D simulations","bridge between hardware & code"],
+lead:"I hold an associate degree in mechatronics and work in software development and AI — from smart bots and agents to 3D interfaces and network tools. This is my interactive résumé, where gears turn with code.",
+cta1:"My experience ↓",cta3:"Print résumé 🖨️",
+s1:"areas of expertise",s2:"languages on this site",s3:"Associate degree, Mechatronics",s4:"Persian · English · Turkish",
+about_h:"Mechatronics in my blood, code in my hands",about_p:"A mix of a mechatronics technical mind and software development skills; my work focuses on real solutions, automation and intelligent systems.",
+a1h:"Technical base: Mechatronics",a1p:"Associate degree in mechatronics; sensors, control and electromechanical systems, plus design tools like Tinkercad and Autodesk. That base made my view of software truly systemic.",
+a2h:"Base: Tabriz",a2p:"I live in Tabriz — a cold, serious city full of technical minds. From here, I code for the world.",
+a3h:"On the university path",a3p:"Active in Tabriz academic life, from a group presentation on Angela Duckworth's Grit in business law to specialized talks. Next step: a bachelor's in a technical or business field.",
+a4h:"Mindset: Builder",a4p:"Instead of talking about ideas, I prototype them and refine step by step; that is my approach to every task.",
+a5h:"International outlook",a5p:"My horizon is bigger than one city; studying and working internationally, from Istanbul to Europe, is part of my roadmap.",
+sk_h:"My toolbox",sk_p:"Skills built through real projects, not just tutorials.",
+sk2h:"Core abilities",sk2p:"Designing bots and agents, interactive 3D interfaces, automation, deep research and polished RTL Persian presentations.",
+lang_h:"Languages",lang1:"Persian — native",lang2:"English — improving",lang3:"Turkish — learning",
+
+j_h:"Work I have done",
+j1h:"AI bots & agents development",j1p:"Designing and developing Telegram bots and smart assistants with TypeScript and PHP, from idea to usable product.",
+j2h:"3D interfaces & simulation",j2p:"Building interactive 3D interfaces and simulators with Three.js and JavaScript to visualize and experience complex systems.",
+j3h:"Network tools & automation",j3p:"Developing Python tools for network monitoring and management, including Dual-WAN handling and latency-based automatic route switching.",
+j4t:"Now → Next",j4h:"Academic presentations & research",j4p:"Group presentation on Angela Duckworth's Grit in business law, plus polished RTL Persian presentations and documents. Next goal: a bachelor's in a technical or business field.",
+
+lg_h:"Languages I speak",lg_p:"Persian is my native language; I am improving my English and Istanbul Turkish and do not yet hold an official language certificate.",lg1h:"Persian (Farsi)",lg1p:"Native language — fluent in speaking, writing and professional presentation.",lg2p:"Improving for international study and work; no official certificate yet.",lg3p:"Istanbul Turkish in progress, aimed at communication and work in Türkiye.",lg_level:"Level",cp_h:"Tune this site yourself",cp_p:"Because my résumé should not be a static page; the color, gear speed and light/dark mode are yours to control.",
+cp1:"🎨 Site energy color",cp2:"⚙️ Gear speed",cp3:"🌗 Display mode",cp3b:"Toggle light / dark",
+goal:"bachelor's + real product + a bigger world",
+f_h:"Let's build something",f_p:"For collaboration, projects, study or even a technical chat about mechatronics and AI, find me on GitHub.",
+copy:"Copy GitHub link"},
+tr:{dir:"ltr",n_about:"Hakkımda",n_skills:"Yetenekler",n_journey:"Deneyim",n_contact:"İletişim",
+status:"Tebriz, İran · İş birliğine ve öğrenmeye açık",name1:"Ata",name2:"Lotfipour",iam:"Ben bir",
+roles:["mekatronik teknisyeniyim","yapay zekâ botları yapıyorum","3B simülasyonlar üretiyorum","donanım ile kod arasında köprüyüm"],
+lead:"Mekatronik ön lisans mezunuyum; yazılım geliştirme ve yapay zekâ alanında çalışıyorum — akıllı bot ve ajanlardan 3B arayüzlere ve ağ araçlarına kadar. Bu, dişlilerin kodla döndüğü etkileşimli özgeçmişim.",
+cta1:"Deneyimim ↓",cta3:"Özgeçmişi yazdır 🖨️",
+s1:"uzmanlık alanı",s2:"bu sitede dil",s3:"Mekatronik ön lisans",s4:"Farsça · İngilizce · Türkçe",
+about_h:"Kanımda mekatronik, elimde kod",about_p:"Mekatronik teknik zihni ile yazılım geliştirme becerilerinin karışımı; işim gerçek çözümlere, otomasyona ve akıllı sistemlere odaklanır.",
+a1h:"Teknik temel: Mekatronik",a1p:"Mekatronik ön lisans; sensörler, kontrol ve elektromekanik sistemler, ayrıca Tinkercad ve Autodesk gibi tasarım araçları. Bu temel, yazılıma bakışımı gerçekten sistemsel yaptı.",
+a2h:"Üs: Tebriz",a2p:"Tebriz'de yaşıyorum; soğuk, ciddi ve teknik zihinlerle dolu bir şehir. Buradan dünya için kod yazıyorum.",
+a3h:"Üniversite yolunda",a3p:"Tebriz akademik hayatında aktifim; işletme hukuku dersinde Angela Duckworth'un Grit kitabına dair grup sunumundan uzman sunumlara kadar. Sonraki adım: teknik veya işletme alanında lisans.",
+a4h:"Zihniyet: Üretici",a4p:"Fikirler hakkında konuşmak yerine prototipini yapar, adım adım iyileştiririm; her işte yaklaşımım budur.",
+a5h:"Uluslararası bakış",a5p:"Ufkum tek şehirden büyük; İstanbul'dan Avrupa'ya, uluslararası eğitim ve çalışma yol haritamın parçası.",
+sk_h:"Alet çantam",sk_p:"Sadece eğitim videolarıyla değil, gerçek projelerle kazanılmış yetenekler.",
+sk2h:"Temel yetenekler",sk2p:"Bot ve ajan tasarımı, etkileşimli 3B arayüzler, otomasyon, derin araştırma ve şık Farsça RTL sunumlar.",
+lang_h:"Diller",lang1:"Farsça — ana dil",lang2:"İngilizce — gelişiyor",lang3:"Türkçe — öğreniyorum",
+
+j_h:"Yaptığım işler",
+j1h:"Yapay zekâ bot ve ajan geliştirme",j1p:"TypeScript ve PHP ile Telegram botları ve akıllı asistanlar tasarlayıp geliştirme; fikirden kullanılabilir ürüne.",
+j2h:"3B arayüzler ve simülasyon",j2p:"Karmaşık sistemleri görselleştirmek için Three.js ve JavaScript ile etkileşimli 3B arayüzler ve simülatörler yapma.",
+j3h:"Ağ araçları ve otomasyon",j3p:"Dual-WAN yönetimi ve gecikmeye dayalı otomatik rota değiştirme dahil, ağ izleme ve yönetimi için Python araçları geliştirme.",
+j4t:"Şimdi → Sonra",j4h:"Akademik sunum ve araştırma",j4p:"İşletme hukuku dersinde Angela Duckworth'un Grit kitabı üzerine grup sunumu ve şık Farsça RTL sunumlar. Sonraki hedef: teknik veya işletme alanında lisans.",
+
+lg_h:"Bildiğim diller",lg_p:"Farsça ana dilim; İngilizce ve İstanbul Türkçesini geliştiriyorum ve henüz resmi dil belgem yok.",lg1h:"Farsça",lg1p:"Ana dil — konuşma, yazma ve profesyonel sunumda akıcı.",lg2p:"Uluslararası eğitim ve iş için gelişiyor; henüz resmi belge yok.",lg3p:"İstanbul Türkçesi öğrenme sürecinde; Türkiye ortamında iletişim ve iş hedefiyle.",lg_level:"Seviye",cp_h:"Bu siteyi kendin ayarla",cp_p:"Çünkü özgeçmişim statik bir sayfa olmamalı; renk, dişli hızı ve açık/koyu mod senin kontrolünde.",
+cp1:"🎨 Site enerji rengi",cp2:"⚙️ Dişli hızı",cp3:"🌗 Görünüm modu",cp3b:"Açık / koyu değiştir",
+goal:"lisans + gerçek ürün + daha büyük bir dünya",
+f_h:"Bir şeyler inşa edelim",f_p:"İş birliği, projeler, eğitim veya mekatronik ve yapay zekâ üzerine teknik bir sohbet için beni GitHub'da bulun.",
+copy:"GitHub bağlantısını kopyala"}
+};
+
+
+let cur = localStorage.getItem("ata-lang") || "fa";
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+
+function setLang(l){
+  cur=l; localStorage.setItem("ata-lang",l);
+  const t=T[l];
+  document.documentElement.lang=l; document.documentElement.dir=t.dir;
+  $$("[data-i]").forEach(el=>{ if(t[el.dataset.i]) el.textContent=t[el.dataset.i]; });
+  $$(".langs button").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));
+  $("#termGoal").textContent=t.goal;
+  bindTilt(); typeRole(true);
+}
+$$(".langs button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+
+/* typed roles */
+let roleIdx=0,charIdx=0,deleting=false,typeTimer;
+function typeRole(reset){
+  clearTimeout(typeTimer);
+  if(reset){roleIdx=0;charIdx=0;deleting=false;}
+  const word=T[cur].roles[roleIdx], el=$("#typed");
+  el.textContent=word.slice(0,charIdx);
+  let wait=deleting?34:78;
+  if(!deleting && charIdx===word.length){wait=1700;deleting=true;}
+  else if(deleting && charIdx===0){deleting=false;roleIdx=(roleIdx+1)%T[cur].roles.length;wait=350;}
+  else charIdx+=deleting?-1:1;
+  typeTimer=setTimeout(()=>typeRole(false),wait);
+}
+
+/* marquee */
+const words=["MECHATRONICS","AI AGENTS","TELEGRAM BOTS","THREE.JS","SIMULATION","TYPESCRIPT","PYTHON","NETWORK","TABRIZ","GRIT"];
+$("#track").innerHTML=(words.concat(words)).map(w=>`<span>${w} <i>✦</i></span>`).join("");
+
+/* reveal + bars + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return; e.target.classList.add("in");
+  e.target.querySelectorAll(".bar i").forEach(b=>b.style.width=b.dataset.w+"%");
+  e.target.querySelectorAll(".count").forEach(c=>{
+    const to=+c.dataset.to;let n=0;const iv=setInterval(()=>{n++;c.textContent=n;if(n>=to)clearInterval(iv);},70);
+  });
+  io.unobserve(e.target);
+}),{threshold:.18});
+$$(".rv,.hero").forEach(el=>io.observe(el));
+
+/* tilt + spotlight */
+function bindTilt(){
+  $$(".tilt").forEach(card=>{
+    card.onmousemove=e=>{
+      const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      card.style.setProperty("--mx",x*100+"%");card.style.setProperty("--my",y*100+"%");
+      card.style.transform=`perspective(900px) rotateX(${(0.5-y)*7}deg) rotateY(${(x-0.5)*7}deg) translateY(-4px)`;
+    };
+    card.onmouseleave=()=>card.style.transform="";
+  });
+}
+bindTilt();
+
+/* cursor glow */
+addEventListener("pointermove",e=>{const c=$("#cursor");c.style.left=e.clientX+"px";c.style.top=e.clientY+"px";});
+
+/* control panel */
+$("#hue").oninput=e=>document.documentElement.style.setProperty("--hue",e.target.value);
+$("#speed").oninput=e=>document.documentElement.style.setProperty("--spin",(64-e.target.value)+"s");
+$("#themeBtn").onclick=()=>document.body.classList.toggle("light");
+$("#copyBtn").onclick=async e=>{
+  try{await navigator.clipboard.writeText("https://github.com/boxserata");e.target.textContent="✓ Copied / کپی شد";}
+  catch(_){e.target.textContent="github.com/boxserata";}
+};
+$("#year").textContent=new Date().getFullYear();
+setInterval(()=>{const c=$("#caret");c.style.opacity=c.style.opacity==="0"?"1":"0";},530);
+
+/* circuit particle network */
+const cv=$("#net"),ctx=cv.getContext("2d");let W,H,pts=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+  pts=Array.from({length:Math.min(90,W/14)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}));}
+size();addEventListener("resize",size);
+(function draw(){
+  ctx.clearRect(0,0,W,H);
+  const hue=getComputedStyle(document.documentElement).getPropertyValue("--hue");
+  pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1;
+    ctx.beginPath();ctx.arc(p.x,p.y,1.7,0,7);ctx.fillStyle=`hsl(${hue} 95% 62% / .8)`;ctx.fill();});
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(d<130){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+      ctx.strokeStyle=`hsl(${hue} 90% 60% / ${.22*(1-d/130)})`;ctx.stroke();}}
+  requestAnimationFrame(draw);
+})();
+
+setLang(cur);
+</script>
+</body>
+</html>
