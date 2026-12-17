@@ -90,9 +90,9 @@ dl.info dd{font-weight:700;text-align:end}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
 .chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.82rem;font-family:'JetBrains Mono','Vazirmatn',monospace;background:color-mix(in srgb,var(--bg) 55%,transparent);line-height:1.6}
 .chip.hot{border-color:var(--acc);color:var(--acc)}
-.tl{margin-top:36px;border-inline-start:2px dashed var(--line);padding-inline-start:28px;display:grid;gap:32px}
+.tl{margin-top:36px;border-inline-start:2px dashed var(--line);padding-inline-start:40px;margin-inline-start:10px;display:grid;gap:32px}
 .tl>div{position:relative}
-.tl>div::before{content:"";position:absolute;inset-inline-start:-37px;top:7px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.tl>div::before{content:"";position:absolute;inset-inline-start:-48px;top:7px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
 .tl time{font-family:'JetBrains Mono','Vazirmatn',monospace;color:var(--acc);font-size:.84rem}
 .tl h3{margin:4px 0 6px;font-size:1.12rem;line-height:1.6}
 .tl p{color:var(--mut);line-height:1.95;max-width:720px}
@@ -164,7 +164,7 @@ body.compact .rv{opacity:1;transform:none}
 .scrub{display:flex;gap:9px;flex-wrap:wrap;margin:26px 0 6px}
 .scrub button{border:1px solid var(--line);background:var(--card);color:var(--mut);font:inherit;font-size:.86rem;font-weight:700;border-radius:999px;padding:9px 16px;min-height:42px;cursor:pointer;transition:.3s}
 .scrub button.on{background:linear-gradient(100deg,var(--acc),var(--acc2));color:#141414;border-color:transparent}
-.tl>div{border-radius:18px;padding:14px 16px;margin-inline-start:-16px;transition:background .4s,transform .4s,opacity .4s}
+.tl>div{border-radius:18px;padding:14px 16px;margin-inline-start:0;transition:background .4s,transform .4s,opacity .4s}
 .tl>div.dim{opacity:.38}
 .tl>div.active{background:var(--card);transform:scale(1.012);box-shadow:inset 0 0 0 1px var(--acc)}
 /* radar */
@@ -189,6 +189,11 @@ body.compact .rv{opacity:1;transform:none}
 @media(max-width:360px){.stats{grid-template-columns:1fr 1fr}.logo{display:none}}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
 
+@media(max-width:720px){
+  .tl{padding-inline-start:36px;margin-inline-start:8px}
+  .tl>div{margin-inline-start:0}
+  .tl>div::before{inset-inline-start:-44px}
+}
 @media print{nav,.panel,#cursor,.cta,#progress,.marquee{display:none}body{background:#fff;color:#111}section{padding:26px 0}.rv{opacity:1;transform:none}}
 </style>
 </head>
