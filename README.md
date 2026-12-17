@@ -17,6 +17,11 @@ International Business × Mechatronics × Software.
 
 ## Features
 - Instant FA / EN / TR switcher with full RTL ⇄ LTR layout flip
+- 📄/🎨 Recruiter ⇄ Creative mode toggle (compact clean résumé vs immersive)
+- ⌘ Command palette (Ctrl/Cmd+K) to jump to sections, switch language/mode, print
+- 🧭 Career scrubber: tap a chapter to focus that job in the timeline
+- 🕸️ Skills radar chart, orbiting skill nodes, scroll-driven gears, side nav dots
+- 📇 Copy résumé summary + downloadable vCard contact card
 - Fully responsive (mobile-first breakpoints, touch-friendly targets)
 - Smooth performance: rAF-throttled interactions, lightweight particle canvas
   that pauses when the tab is hidden, `prefers-reduced-motion` support
