@@ -263,8 +263,8 @@ body.compact .rv{opacity:1;transform:none}
     <button class="btn" onclick="window.print()" data-i="cta3"></button>
   </div>
   <div class="stats">
-    <div class="stat gpa" id="gpaDip" role="button" tabindex="0" title="20 ⇄ 4.0"><b dir="ltr">18.24</b><span data-i="s1"></span><small class="gpa-hint" data-i="gpa_hint"></small></div>
-    <div class="stat gpa" id="gpaBsc" role="button" tabindex="0" title="20 ⇄ 4.0"><b dir="ltr">≈18</b><span data-i="s2"></span><small class="gpa-hint" data-i="gpa_hint"></small></div>
+    <div class="stat gpa" id="gpaDip" role="button" tabindex="0" title="20 ⇄ 4.0"><b dir="ltr">18.24</b><span id="s1lbl"></span><small class="gpa-hint" data-i="gpa_hint"></small></div>
+    <div class="stat gpa" id="gpaBsc" role="button" tabindex="0" title="20 ⇄ 4.0"><b dir="ltr">≈18</b><span id="s2lbl"></span><small class="gpa-hint" data-i="gpa_hint"></small></div>
     <div class="stat"><b>4</b><span data-i="s3"></span></div>
     <div class="stat"><b>5+</b><span data-i="s4"></span></div>
   </div>
@@ -632,15 +632,25 @@ const GPA={
   bsc:{ir:"≈18",us:"≈3.60"}
 };
 const ED_META={
-  fa:{ir1:"معدل تقریبی: ۱۸ از ۲۰",us1:"معدل تقریبی: ۳٫۶۰ از ۴ (مقیاس آمریکا) — معادل ۱۸ از ۲۰",
-      ir2:"معدل کل: ۱۸٫۲۴ از ۲۰",us2:"معدل کل: ۳٫۶۵ از ۴ (مقیاس آمریکا) — معادل ۱۸٫۲۴ از ۲۰"},
-  en:{ir1:"Approx. GPA: 18 / 20 (Iran)",us1:"Approx. GPA: 3.60 / 4.0 (US scale) = 18 / 20",
-      ir2:"Overall GPA: 18.24 / 20 (Iran)",us2:"Overall GPA: 3.65 / 4.0 (US scale) = 18.24 / 20"},
-  tr:{ir1:"Yaklaşık not ortalaması: 18 / 20",us1:"Yaklaşık not ortalaması: 3,60 / 4,0 (ABD) = 18 / 20",
-      ir2:"Genel not ortalaması: 18,24 / 20",us2:"Genel not ortalaması: 3,65 / 4,0 (ABD) = 18,24 / 20"}
+  fa:{ir1:"معدل تقریبی: ۱۸ از ۲۰",us1:"معدل تقریبی: ۳٫۶۰ از ۴ (مقیاس آمریکا)",
+      ir2:"معدل کل: ۱۸٫۲۴ از ۲۰",us2:"معدل کل: ۳٫۶۵ از ۴ (مقیاس آمریکا)"},
+  en:{ir1:"Approx. GPA: 18 / 20 (Iran)",us1:"Approx. GPA: 3.60 / 4.0 (US scale)",
+      ir2:"Overall GPA: 18.24 / 20 (Iran)",us2:"Overall GPA: 3.65 / 4.0 (US scale)"},
+  tr:{ir1:"Yaklaşık not ortalaması: 18 / 20",us1:"Yaklaşık not ortalaması: 3,60 / 4,0 (ABD ölçeği)",
+      ir2:"Genel not ortalaması: 18,24 / 20",us2:"Genel not ortalaması: 3,65 / 4,0 (ABD ölçeği)"}
+};
+const GPA_LBL={
+  fa:{ir:["معدل کل دیپلم مکاترونیک (از ۲۰)","معدل تقریبی کارشناسی (از ۲۰)"],
+      us:["معدل کل دیپلم مکاترونیک (مقیاس آمریکا از ۴)","معدل تقریبی کارشناسی (مقیاس آمریکا از ۴)"]},
+  en:{ir:["Mechatronics diploma GPA (Iran, /20)","Approx. bachelor's GPA (Iran, /20)"],
+      us:["Mechatronics diploma GPA (US 4.0 scale)","Approx. bachelor's GPA (US 4.0 scale)"]},
+  tr:{ir:["Mekatronik diploma not ortalaması (20 üzerinden)","Yaklaşık lisans not ortalaması (20 üzerinden)"],
+      us:["Mekatronik diploma not ortalaması (ABD 4,0 ölçeği)","Yaklaşık lisans not ortalaması (ABD 4,0 ölçeği)"]}
 };
 function renderGpa(){
   const mode=gpaUS?"us":"ir";
+  $("#s1lbl").textContent=GPA_LBL[cur][mode][0];
+  $("#s2lbl").textContent=GPA_LBL[cur][mode][1];
   document.querySelector("#gpaDip b").textContent=GPA.dip[mode];
   document.querySelector("#gpaBsc b").textContent=GPA.bsc[mode];
   const m=ED_META[cur];
