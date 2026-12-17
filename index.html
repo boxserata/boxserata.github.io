@@ -194,6 +194,13 @@ body.compact .rv{opacity:1;transform:none}
   .tl>div{margin-inline-start:0}
   .tl>div::before{inset-inline-start:-44px}
 }
+.stat.gpa{cursor:pointer;transition:border-color .3s,transform .3s}
+.stat.gpa:hover{border-color:var(--acc);transform:translateY(-3px)}
+.gpa-hint{display:block;margin-top:7px;color:var(--acc);font-size:.74rem;font-family:'JetBrains Mono','Vazirmatn',monospace}
+.contact-lines{display:grid;gap:14px;justify-items:center;margin-top:6px;font-size:clamp(1rem,3.4vw,1.25rem);font-weight:700}
+.contact-lines a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--acc);padding-bottom:2px;overflow-wrap:anywhere}
+.contact-lines a:hover{color:var(--acc)}
+.contact-lines .lbl{color:var(--mut);font-weight:400;font-size:.92rem;margin-inline-end:8px}
 @media print{nav,.panel,#cursor,.cta,#progress,.marquee{display:none}body{background:#fff;color:#111}section{padding:26px 0}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -256,8 +263,8 @@ body.compact .rv{opacity:1;transform:none}
     <button class="btn" onclick="window.print()" data-i="cta3"></button>
   </div>
   <div class="stats">
-    <div class="stat"><b>18.24</b><span data-i="s1"></span></div>
-    <div class="stat"><b dir="ltr">≈18</b><span data-i="s2"></span></div>
+    <div class="stat gpa" id="gpaDip" role="button" tabindex="0" title="20 ⇄ 4.0"><b dir="ltr">18.24</b><span data-i="s1"></span><small class="gpa-hint" data-i="gpa_hint"></small></div>
+    <div class="stat gpa" id="gpaBsc" role="button" tabindex="0" title="20 ⇄ 4.0"><b dir="ltr">≈18</b><span data-i="s2"></span><small class="gpa-hint" data-i="gpa_hint"></small></div>
     <div class="stat"><b>4</b><span data-i="s3"></span></div>
     <div class="stat"><b>5+</b><span data-i="s4"></span></div>
   </div>
@@ -276,8 +283,8 @@ body.compact .rv{opacity:1;transform:none}
         <div><dt data-i="pi3k"></dt><dd data-i="pi3v"></dd></div>
       </dl>
     </article>
-    <article class="card half"><div class="ico">🎓</div><h3 data-i="ed1h"></h3><p data-i="ed1p"></p><p class="meta" data-i="ed1m"></p></article>
-    <article class="card half"><div class="ico">⚙️</div><h3 data-i="ed2h"></h3><p data-i="ed2p"></p><p class="meta" data-i="ed2m"></p></article>
+    <article class="card half"><div class="ico">🎓</div><h3 data-i="ed1h"></h3><p data-i="ed1p"></p><p class="meta" id="ed1m"></p></article>
+    <article class="card half"><div class="ico">⚙️</div><h3 data-i="ed2h"></h3><p data-i="ed2p"></p><p class="meta" id="ed2m"></p></article>
     <article class="card half"><div class="ico">🧭</div><h3 data-i="sum_h"></h3><p data-i="sum_p"></p></article>
   </div>
 </section>
@@ -367,11 +374,10 @@ body.compact .rv{opacity:1;transform:none}
   <p class="kicker">05 — <span data-i="n_contact"></span></p>
   <p class="big" data-i="f_h"></p>
   <p data-i="f_p"></p>
-  <div class="cta" style="justify-content:center">
-    <a class="btn primary" href="https://github.com/boxserata" target="_blank" rel="noopener">github.com/boxserata ↗</a>
-    <button class="btn" id="copyBtn" data-i="copy"></button>
-    <button class="btn" id="sumBtn" data-i="copy_sum"></button>
-    <button class="btn" id="vcardBtn" data-i="vcard"></button>
+  <div class="contact-lines">
+    <div><span class="lbl" data-i="c_email"></span><a href="mailto:atalotfipour@gmail.com" dir="ltr">atalotfipour@gmail.com</a></div>
+    <div><span class="lbl" data-i="c_phone"></span><a href="tel:+989991212667" dir="ltr">0999 121 2667</a></div>
+    <div><span class="lbl" data-i="c_loc"></span><span data-i="pi3v"></span></div>
   </div>
   <p class="small">© <span id="year"></span> Ata Lotfipour Bakhshayesh Asl · Tabriz, Iran · FA / EN / TR</p>
 </footer>
@@ -383,7 +389,7 @@ status:"تبریز، ایران · آماده همکاری",name1:"عطا لطف
 roles:["کارشناسی مدیریت بازرگانی — بازرگانی بین‌الملل","توسعه‌دهنده نرم‌افزار و وب","تکنسین مکاترونیک","هم‌بنیان‌گذار فروشگاه آنلاین"],
 lead:"ترکیبی از بازرگانی بین‌الملل، مکاترونیک و توسعه نرم‌افزار؛ از هم‌بنیان‌گذاری فروشگاه آنلاین و فروش در مارکت‌پلیس‌ها تا امنیت وب‌سایت، شبکه و ساخت برد الکترونیکی. این رزومه تعاملی من است.",
 cta1:"سوابق کاری من ↓",cta3:"چاپ رزومه 🖨️",
-s1:"معدل دیپلم مکاترونیک",s2:"معدل تقریبی کارشناسی",s3:"زبان",s4:"حوزه تخصصی",
+s1:"معدل کل دیپلم مکاترونیک (از ۲۰)",s2:"معدل تقریبی کارشناسی (از ۲۰)",s3:"زبان",s4:"حوزه تخصصی",
 about_h:"مشخصات فردی و سوابق تحصیلی",pi_h:"مشخصات فردی",
 pi1k:"نام و نام خانوادگی",pi1v:"عطا لطفی‌پور بخشایش اصل",
 pi2k:"تاریخ تولد",pi2v:"۲۶ اسفند ۱۳۸۳ (۱۶ مارس ۲۰۰۵)",
@@ -415,14 +421,14 @@ lg4p:"انگلیسی در سطح مبتدی تا متوسط",lg4l:"مبتدی / 
 cp_h:"این سایت را خودت تنظیم کن",cp_p:"رزومه من یک صفحه ثابت نیست؛ رنگ، سرعت چرخ‌دنده‌ها و حالت روشن/تاریک دست توست.",
 cp1:"🎨 رنگ انرژی سایت",cp2:"⚙️ سرعت چرخ‌دنده‌ها",cp3:"🌗 حالت نمایش",cp3b:"تغییر روشن / تاریک",
 goal:"تجارت بین‌الملل + فناوری + محصول واقعی",
-f_h:"بیایید در تماس باشیم",f_p:"برای همکاری در بازرگانی، توسعه نرم‌افزار یا پروژه‌های فنی، در گیت‌هاب پیدایم می‌کنید.",
-copy:"کپی لینک گیت‌هاب",radar_h:"رادار مهارت من",radar_p:"پنج ضلع حرفه‌ای من در یک نگاه: کدنویسی، شبکه، مکاترونیک، بازرگانی و بازار مالی؛ ترکیبی که کمتر کسی یکجا دارد.",copy_sum:"کپی خلاصه رزومه",vcard:"دانلود کارت تماس",cmd_ph:"جست‌وجو: بخش، زبان، چاپ، حالت… (Ctrl+K)",mode_c:"حالت خلاقانه",mode_r:"حالت کارفرما"},
+f_h:"بیایید در تماس باشیم",f_p:"برای همکاری در بازرگانی، توسعه نرم‌افزار یا پروژه‌های فنی، با ایمیل یا شماره موبایل در تماس باشید.",
+copy:"کپی لینک گیت‌هاب",radar_h:"رادار مهارت من",radar_p:"پنج ضلع حرفه‌ای من در یک نگاه: کدنویسی، شبکه، مکاترونیک، بازرگانی و بازار مالی؛ ترکیبی که کمتر کسی یکجا دارد. (نمایش کیفی است، نمره نیست.)",copy_sum:"کپی خلاصه رزومه",vcard:"دانلود کارت تماس",cmd_ph:"جست‌وجو: بخش، زبان، چاپ، حالت… (Ctrl+K)",mode_c:"حالت خلاقانه",mode_r:"حالت کارفرما",gpa_hint:"⇄ کلیک: تبدیل نمره ایران ⇄ آمریکا",c_email:"ایمیل:",c_phone:"موبایل:",c_loc:"محل سکونت:"},
 en:{dir:"ltr",n_about:"Profile & Education",n_exp:"Experience",n_skills:"Skills",n_lang:"Languages",n_contact:"Contact",
 status:"Tabriz, Iran · Open to collaboration",name1:"Ata Lotfipour",name2:"Bakhshayesh Asl",
 roles:["BSc Business Administration — International Business","Software & web developer","Mechatronics technician","Online store co-founder"],
 lead:"A blend of international business, mechatronics and software development — from co-founding an online store and marketplace sales to website security, networking and electronic board assembly. This is my interactive résumé.",
 cta1:"My experience ↓",cta3:"Print résumé 🖨️",
-s1:"Mechatronics diploma GPA",s2:"approx. bachelor's GPA",s3:"languages",s4:"areas of expertise",
+s1:"Mechatronics diploma GPA (US 4.0 scale)",s2:"approx. bachelor's GPA (US 4.0 scale)",s3:"languages",s4:"areas of expertise",
 about_h:"Personal profile & education",pi_h:"Personal details",
 pi1k:"Full name",pi1v:"Ata Lotfipour Bakhshayesh Asl",
 pi2k:"Date of birth",pi2v:"16 March 2005 (26 Esfand 1383)",
@@ -454,14 +460,14 @@ lg4p:"English at beginner to intermediate level",lg4l:"Beginner / Intermediate",
 cp_h:"Tune this site yourself",cp_p:"My résumé is not a static page; the color, gear speed and light/dark mode are yours to control.",
 cp1:"🎨 Site energy color",cp2:"⚙️ Gear speed",cp3:"🌗 Display mode",cp3b:"Toggle light / dark",
 goal:"international business + technology + real products",
-f_h:"Let's get in touch",f_p:"For collaboration in business, software development or technical projects, find me on GitHub.",
-copy:"Copy GitHub link",radar_h:"My skills radar",radar_p:"My five professional sides at a glance: code, networking, mechatronics, business and financial markets — a combination few people hold together.",copy_sum:"Copy résumé summary",vcard:"Download contact card",cmd_ph:"Search: section, language, print, mode… (Ctrl+K)",mode_c:"Creative mode",mode_r:"Recruiter mode"},
+f_h:"Let's get in touch",f_p:"For collaboration in business, software development or technical projects, reach me by email or phone.",
+copy:"Copy GitHub link",radar_h:"My skills radar",radar_p:"My five professional sides at a glance: code, networking, mechatronics, business and financial markets — a combination few people hold together. (Qualitative view, not a score.)",copy_sum:"Copy résumé summary",vcard:"Download contact card",cmd_ph:"Search: section, language, print, mode… (Ctrl+K)",mode_c:"Creative mode",mode_r:"Recruiter mode",gpa_hint:"⇄ click: Iran ⇄ US grade",c_email:"Email:",c_phone:"Mobile:",c_loc:"Location:"},
 tr:{dir:"ltr",n_about:"Profil ve Eğitim",n_exp:"Deneyim",n_skills:"Yetenekler",n_lang:"Diller",n_contact:"İletişim",
 status:"Tebriz, İran · İş birliğine açık",name1:"Ata Lotfipour",name2:"Bakhshayesh Asl",
 roles:["İşletme Lisansı — Uluslararası İşletme","Yazılım ve web geliştirici","Mekatronik teknisyeni","Çevrimiçi mağaza kurucu ortağı"],
 lead:"Uluslararası işletme, mekatronik ve yazılım geliştirmenin karışımı — çevrimiçi mağaza kuruculuğu ve pazar yeri satışlarından web sitesi güvenliğine, ağa ve elektronik kart montajına kadar. Bu benim etkileşimli özgeçmişim.",
 cta1:"Deneyimim ↓",cta3:"Özgeçmişi yazdır 🖨️",
-s1:"Mekatronik diploma notu",s2:"yaklaşık lisans not ortalaması",s3:"dil",s4:"uzmanlık alanı",
+s1:"Mekatronik diploma not ortalaması (20 üzerinden)",s2:"yaklaşık lisans not ortalaması (20 üzerinden)",s3:"dil",s4:"uzmanlık alanı",
 about_h:"Kişisel bilgiler ve eğitim",pi_h:"Kişisel bilgiler",
 pi1k:"Ad soyad",pi1v:"Ata Lotfipour Bakhshayesh Asl",
 pi2k:"Doğum tarihi",pi2v:"16 Mart 2005 (26 İsfend 1383)",
@@ -493,8 +499,8 @@ lg4p:"Başlangıç ila orta düzey İngilizce",lg4l:"Başlangıç / Orta",
 cp_h:"Bu siteyi kendin ayarla",cp_p:"Özgeçmişim statik bir sayfa değil; renk, dişli hızı ve açık/koyu mod senin kontrolünde.",
 cp1:"🎨 Site enerji rengi",cp2:"⚙️ Dişli hızı",cp3:"🌗 Görünüm modu",cp3b:"Açık / koyu değiştir",
 goal:"uluslararası işletme + teknoloji + gerçek ürünler",
-f_h:"İletişime geçelim",f_p:"İşletme, yazılım geliştirme veya teknik projelerde iş birliği için beni GitHub'da bulun.",
-copy:"GitHub bağlantısını kopyala",radar_h:"Yetenek radarım",radar_p:"Beş profesyonel yönüm tek bakışta: kod, ağ, mekatronik, işletme ve finansal piyasalar — az kişinin bir arada sahip olduğu bir kombinasyon.",copy_sum:"Özgeçmiş özetini kopyala",vcard:"İletişim kartını indir",cmd_ph:"Ara: bölüm, dil, yazdır, mod… (Ctrl+K)",mode_c:"Yaratıcı mod",mode_r:"İşveren modu"}
+f_h:"İletişime geçelim",f_p:"İşletme, yazılım geliştirme veya teknik projelerde iş birliği için e-posta veya telefonla ulaşın.",
+copy:"GitHub bağlantısını kopyala",radar_h:"Yetenek radarım",radar_p:"Beş profesyonel yönüm tek bakışta: kod, ağ, mekatronik, işletme ve finansal piyasalar — az kişinin bir arada sahip olduğu bir kombinasyon. (Nitel görünüm, puan değildir.)",copy_sum:"Özgeçmiş özetini kopyala",vcard:"İletişim kartını indir",cmd_ph:"Ara: bölüm, dil, yazdır, mod… (Ctrl+K)",mode_c:"Yaratıcı mod",mode_r:"İşveren modu",gpa_hint:"⇄ tıkla: İran ⇄ ABD notu",c_email:"E-posta:",c_phone:"Cep:",c_loc:"Konum:"}
 };
 
 let cur=localStorage.getItem("ata-lang")||"fa";
@@ -578,10 +584,6 @@ addEventListener("scroll",()=>{
 $("#hue").oninput=e=>document.documentElement.style.setProperty("--hue",e.target.value);
 $("#speed").oninput=e=>document.documentElement.style.setProperty("--spin",(64-e.target.value)+"s");
 $("#themeBtn").onclick=()=>document.body.classList.toggle("light");
-$("#copyBtn").onclick=async e=>{
-  try{await navigator.clipboard.writeText("https://github.com/boxserata");e.target.textContent="✓ Copied / کپی شد";}
-  catch(_){e.target.textContent="github.com/boxserata";}
-};
 $("#year").textContent=new Date().getFullYear();
 if(!reduced)setInterval(()=>{const c=$("#caret");c.style.opacity=c.style.opacity==="0"?"1":"0";},530);
 
@@ -619,6 +621,38 @@ function draw(){
 }
 if(!reduced)requestAnimationFrame(draw);
 
+
+
+/* ===== grades: real term/overall GPAs, Iran /20 ⇄ US /4.0 =====
+   Diploma overall 18.24/20 = 3.65/4.0 · Bachelor's approx. 18/20 = 3.60/4.0
+   (proportional conversion of Ata's own grades — nothing invented) */
+let gpaUS=false;
+const GPA={
+  dip:{ir:"18.24",us:"3.65"},
+  bsc:{ir:"≈18",us:"≈3.60"}
+};
+const ED_META={
+  fa:{ir1:"معدل تقریبی: ۱۸ از ۲۰",us1:"معدل تقریبی: ۳٫۶۰ از ۴ (مقیاس آمریکا) — معادل ۱۸ از ۲۰",
+      ir2:"معدل کل: ۱۸٫۲۴ از ۲۰",us2:"معدل کل: ۳٫۶۵ از ۴ (مقیاس آمریکا) — معادل ۱۸٫۲۴ از ۲۰"},
+  en:{ir1:"Approx. GPA: 18 / 20 (Iran)",us1:"Approx. GPA: 3.60 / 4.0 (US scale) = 18 / 20",
+      ir2:"Overall GPA: 18.24 / 20 (Iran)",us2:"Overall GPA: 3.65 / 4.0 (US scale) = 18.24 / 20"},
+  tr:{ir1:"Yaklaşık not ortalaması: 18 / 20",us1:"Yaklaşık not ortalaması: 3,60 / 4,0 (ABD) = 18 / 20",
+      ir2:"Genel not ortalaması: 18,24 / 20",us2:"Genel not ortalaması: 3,65 / 4,0 (ABD) = 18,24 / 20"}
+};
+function renderGpa(){
+  const mode=gpaUS?"us":"ir";
+  document.querySelector("#gpaDip b").textContent=GPA.dip[mode];
+  document.querySelector("#gpaBsc b").textContent=GPA.bsc[mode];
+  const m=ED_META[cur];
+  $("#ed1m").textContent=gpaUS?m.us1:m.ir1;
+  $("#ed2m").textContent=gpaUS?m.us2:m.ir2;
+}
+function toggleGpa(){gpaUS=!gpaUS;renderGpa();}
+["gpaDip","gpaBsc"].forEach(id=>{
+  const el=document.getElementById(id);
+  el.addEventListener("click",toggleGpa);
+  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleGpa();}});
+});
 
 /* ===== v3 novel UX ===== */
 /* recruiter / creative mode */
@@ -681,23 +715,6 @@ if(finePointer&&!reduced){
   });
 }
 
-/* copy summary + vCard */
-$("#sumBtn").onclick=async e=>{
-  const t=T[cur];
-  const txt=`${t.pi1v} — ${t.roles[0]} | ${t.pi3v}\n${t.ed1h}: ${t.ed1p} (${t.ed1m}) · ${t.ed2h}: ${t.ed2p} (${t.ed2m})\n${t.sum_p}\nhttps://boxserata.github.io/`;
-  try{await navigator.clipboard.writeText(txt);e.target.textContent="✓ Copied / کپی شد";}
-  catch(_){e.target.textContent="boxserata.github.io";}
-};
-$("#vcardBtn").onclick=()=>{
-  const v=["BEGIN:VCARD","VERSION:3.0","FN:Ata Lotfipour Bakhshayesh Asl",
-    "TITLE:International Business | Mechatronics | Software Development",
-    "ADR;TYPE=HOME:;;Tabriz;;;Iran","URL:https://boxserata.github.io/",
-    "URL:https://github.com/boxserata","END:VCARD"].join("\r\n");
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([v],{type:"text/vcard"}));
-  a.download="Ata-Lotfipour.vcf";a.click();URL.revokeObjectURL(a.href);
-};
-
 /* command palette (Ctrl/Cmd+K) */
 const palette=$("#palette"),cmdInput=$("#cmdInput"),cmdList=$("#cmdList");
 function actions(){
@@ -743,7 +760,7 @@ addEventListener("keydown",e=>{
 
 /* rebuild scrubber + mode label on language change */
 const _setLang=setLang;
-setLang=function(l){_setLang(l);buildScrub();applyMode(document.body.classList.contains("compact"));};
+setLang=function(l){_setLang(l);gpaUS=(l==='en');renderGpa();buildScrub();applyMode(document.body.classList.contains("compact"));};
 
 
 setLang(cur);
