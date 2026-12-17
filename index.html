@@ -131,6 +131,63 @@ footer p{color:var(--mut);margin:15px auto 26px;max-width:560px;line-height:1.95
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}.rv{opacity:1;transform:none}
 }
+
+/* ===== v3: novel UX + responsive hardening ===== */
+.iconbtn{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:1rem;display:grid;place-items:center;transition:.25s}
+.iconbtn:hover{border-color:var(--acc);transform:translateY(-2px)}
+.orbit{position:absolute;inset-inline-end:6%;top:150px;width:300px;height:300px;pointer-events:none}
+.orbit .ring{position:absolute;inset:0;border:1px dashed var(--line);border-radius:50%;animation:spin 46s linear infinite}
+.orbit .node{position:absolute;transform:translate(-50%,-50%);border:1px solid var(--acc);color:var(--acc);background:color-mix(in srgb,var(--bg) 82%,transparent);border-radius:999px;padding:4px 11px;font-family:'JetBrains Mono',monospace;font-size:.72rem;white-space:nowrap}
+@media(max-width:1100px){.orbit{display:none}}
+.dots{position:fixed;inset-inline-end:16px;top:50%;transform:translateY(-50%);z-index:45;display:grid;gap:12px}
+.dots a{width:11px;height:11px;border-radius:50%;border:2px solid var(--mut);display:block;transition:.3s}
+.dots a.on{background:var(--acc);border-color:var(--acc);transform:scale(1.35)}
+@media(max-width:1100px){.dots{display:none}}
+/* recruiter (compact) mode */
+body.compact .gears,body.compact .orbit,body.compact #net,body.compact .aurora,body.compact .marquee,body.compact .panel,body.compact #cursor{display:none!important}
+body.compact .hero{min-height:auto;padding-top:104px}
+body.compact h1{font-size:clamp(2rem,6vw,3.4rem)}
+body.compact section{padding-top:44px}
+body.compact .card,body.compact .stat{border-radius:14px;backdrop-filter:none}
+body.compact .rv{opacity:1;transform:none}
+/* command palette */
+.palette{position:fixed;inset:0;z-index:90;display:none;place-items:start center;padding:12vh 16px 16px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+.palette.open{display:grid}
+.palette .box{width:min(560px,100%);background:color-mix(in srgb,var(--bg) 92%,#fff 4%);border:1px solid var(--acc);border-radius:20px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
+.palette input{width:100%;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1.05rem;padding:18px 20px;outline:none;border-bottom:1px solid var(--line)}
+.palette ul{list-style:none;max-height:46vh;overflow:auto;padding:8px}
+.palette li{padding:12px 14px;border-radius:12px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.palette li:hover,.palette li.sel{background:var(--card);color:var(--acc)}
+.palette li span{color:var(--mut);font-size:.82rem;font-family:'JetBrains Mono',monospace}
+/* career scrubber */
+.scrub{display:flex;gap:9px;flex-wrap:wrap;margin:26px 0 6px}
+.scrub button{border:1px solid var(--line);background:var(--card);color:var(--mut);font:inherit;font-size:.86rem;font-weight:700;border-radius:999px;padding:9px 16px;min-height:42px;cursor:pointer;transition:.3s}
+.scrub button.on{background:linear-gradient(100deg,var(--acc),var(--acc2));color:#141414;border-color:transparent}
+.tl>div{border-radius:18px;padding:14px 16px;margin-inline-start:-16px;transition:background .4s,transform .4s,opacity .4s}
+.tl>div.dim{opacity:.38}
+.tl>div.active{background:var(--card);transform:scale(1.012);box-shadow:inset 0 0 0 1px var(--acc)}
+/* radar */
+.radarwrap{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:26px;align-items:center;margin-top:30px;border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3.5vw,28px);background:var(--card)}
+.radarwrap svg{width:100%;height:auto;display:block}
+.radarwrap .poly{fill:hsl(var(--hue) 95% 58% / .28);stroke:var(--acc);stroke-width:2;stroke-linejoin:round;transition:all .8s}
+.radarwrap text{fill:var(--mut);font-size:11.5px;font-family:'JetBrains Mono','Vazirmatn',monospace}
+@media(max-width:760px){.radarwrap{grid-template-columns:1fr}.radarwrap svg{max-width:320px;margin-inline:auto}}
+/* responsive hardening */
+@media(max-width:560px){
+  nav{top:8px;inset-inline:8px;padding:7px 9px;gap:7px;border-radius:15px}
+  .logo{font-size:.88rem}
+  .iconbtn{width:36px;height:36px;border-radius:10px}
+  .langs button{padding:5px 7px;font-size:.72rem;min-height:32px}
+  h1{font-size:clamp(2.15rem,11.5vw,3rem)}
+  .status{font-size:.78rem}
+  .chip{font-size:.76rem;padding:4px 10px}
+  .scrub button{flex:1 1 42%;font-size:.8rem;padding:8px 10px}
+  .term{font-size:.76rem}
+  .palette{padding-top:8vh}
+}
+@media(max-width:360px){.stats{grid-template-columns:1fr 1fr}.logo{display:none}}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+
 @media print{nav,.panel,#cursor,.cta,#progress,.marquee{display:none}body{background:#fff;color:#111}section{padding:26px 0}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -145,6 +202,8 @@ footer p{color:var(--mut);margin:15px auto 26px;max-width:560px;line-height:1.95
     <a href="#skills" data-i="n_skills"></a><a href="#languages" data-i="n_lang"></a>
     <a href="#contact" data-i="n_contact"></a>
   </div>
+  <button class="iconbtn" id="modeBtn" title="Recruiter / Creative mode" aria-label="Toggle mode">📄</button>
+  <button class="iconbtn" id="cmdBtn" title="Ctrl+K" aria-label="Command palette">⌘</button>
   <div class="langs">
     <button data-lang="fa" class="on">فارسی</button>
     <button data-lang="en">EN</button>
@@ -152,6 +211,14 @@ footer p{color:var(--mut);margin:15px auto 26px;max-width:560px;line-height:1.95
   </div>
 </nav>
 
+<div class="dots" id="dots">
+  <a href="#about" aria-label="About"></a><a href="#experience" aria-label="Experience"></a>
+  <a href="#skills" aria-label="Skills"></a><a href="#languages" aria-label="Languages"></a>
+  <a href="#contact" aria-label="Contact"></a>
+</div>
+<div class="palette" id="palette" role="dialog" aria-modal="true">
+  <div class="box"><input id="cmdInput" type="text" autocomplete="off"><ul id="cmdList"></ul></div>
+</div>
 <main>
 <header class="hero">
   <svg class="gears" viewBox="0 0 400 400" fill="none" aria-hidden="true">
@@ -166,6 +233,13 @@ footer p{color:var(--mut);margin:15px auto 26px;max-width:560px;line-height:1.95
     </g>
     <circle cx="150" cy="150" r="132" stroke="var(--line)" stroke-dasharray="3 9"/>
   </svg>
+  <div class="orbit" aria-hidden="true"><div class="ring"></div>
+    <span class="node" style="left:50%;top:0">BUSINESS</span>
+    <span class="node" style="left:100%;top:38%">PYTHON</span>
+    <span class="node" style="left:82%;top:92%">PLC</span>
+    <span class="node" style="left:18%;top:92%">NETWORK</span>
+    <span class="node" style="left:0;top:38%">MECHATRONICS</span>
+  </div>
   <div class="status"><span class="dot"></span><span data-i="status"></span></div>
   <h1><span data-i="name1"></span><br><span class="grad" data-i="name2"></span></h1>
   <p class="role"><span class="typed" id="typed"></span></p>
@@ -206,6 +280,7 @@ footer p{color:var(--mut);margin:15px auto 26px;max-width:560px;line-height:1.95
 <section id="experience" class="rv">
   <p class="kicker">02 — <span data-i="n_exp"></span></p>
   <h2 data-i="exp_h"></h2>
+  <div class="scrub" id="scrub"></div>
   <div class="tl">
     <div><time data-i="w1t"></time><h3 data-i="w1h"></h3><p data-i="w1p"></p></div>
     <div><time data-i="w2t"></time><h3 data-i="w2h"></h3><p data-i="w2p"></p></div>
@@ -219,6 +294,22 @@ footer p{color:var(--mut);margin:15px auto 26px;max-width:560px;line-height:1.95
 <section id="skills" class="rv">
   <p class="kicker">03 — <span data-i="n_skills"></span></p>
   <h2 data-i="sk_h"></h2>
+  <div class="radarwrap rv">
+    <svg viewBox="0 0 300 280" role="img" aria-label="Skills radar">
+      <g fill="none" stroke="var(--line)">
+        <polygon points="150,30 245,99 209,211 91,211 55,99"/>
+        <polygon points="150,62 214,109 189,185 111,185 86,109"/>
+        <polygon points="150,94 183,119 170,158 130,158 117,119"/>
+      </g>
+      <polygon class="poly" id="radarPoly" points="150,42 224,106 198,193 98,193 98,114"/>
+      <g text-anchor="middle">
+        <text x="150" y="20">CODE</text><text x="262" y="100">NETWORK</text>
+        <text x="222" y="232">MECHATRONICS</text><text x="78" y="232">BUSINESS</text>
+        <text x="40" y="100">MARKETS</text>
+      </g>
+    </svg>
+    <div><h3 data-i="radar_h" style="font-size:1.3rem;margin-bottom:8px"></h3><p class="sub" data-i="radar_p"></p></div>
+  </div>
   <div class="bento">
     <article class="card wide tilt"><div class="ico">💻</div><h3 data-i="k1h"></h3>
       <div class="chips"><span class="chip hot">Python</span><span class="chip hot">Flask</span><span class="chip hot">JavaScript</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">PHP</span><span class="chip">SQL</span><span class="chip">Cloudflare Workers</span><span class="chip">Supabase</span><span class="chip" data-i="k1c"></span></div></article>
@@ -273,6 +364,8 @@ footer p{color:var(--mut);margin:15px auto 26px;max-width:560px;line-height:1.95
   <div class="cta" style="justify-content:center">
     <a class="btn primary" href="https://github.com/boxserata" target="_blank" rel="noopener">github.com/boxserata ↗</a>
     <button class="btn" id="copyBtn" data-i="copy"></button>
+    <button class="btn" id="sumBtn" data-i="copy_sum"></button>
+    <button class="btn" id="vcardBtn" data-i="vcard"></button>
   </div>
   <p class="small">© <span id="year"></span> Ata Lotfipour Bakhshayesh Asl · Tabriz, Iran · FA / EN / TR</p>
 </footer>
@@ -317,7 +410,7 @@ cp_h:"این سایت را خودت تنظیم کن",cp_p:"رزومه من یک 
 cp1:"🎨 رنگ انرژی سایت",cp2:"⚙️ سرعت چرخ‌دنده‌ها",cp3:"🌗 حالت نمایش",cp3b:"تغییر روشن / تاریک",
 goal:"تجارت بین‌الملل + فناوری + محصول واقعی",
 f_h:"بیایید در تماس باشیم",f_p:"برای همکاری در بازرگانی، توسعه نرم‌افزار یا پروژه‌های فنی، در گیت‌هاب پیدایم می‌کنید.",
-copy:"کپی لینک گیت‌هاب"},
+copy:"کپی لینک گیت‌هاب",radar_h:"رادار مهارت من",radar_p:"پنج ضلع حرفه‌ای من در یک نگاه: کدنویسی، شبکه، مکاترونیک، بازرگانی و بازار مالی؛ ترکیبی که کمتر کسی یکجا دارد.",copy_sum:"کپی خلاصه رزومه",vcard:"دانلود کارت تماس",cmd_ph:"جست‌وجو: بخش، زبان، چاپ، حالت… (Ctrl+K)",mode_c:"حالت خلاقانه",mode_r:"حالت کارفرما"},
 en:{dir:"ltr",n_about:"Profile & Education",n_exp:"Experience",n_skills:"Skills",n_lang:"Languages",n_contact:"Contact",
 status:"Tabriz, Iran · Open to collaboration",name1:"Ata Lotfipour",name2:"Bakhshayesh Asl",
 roles:["BSc Business Administration — International Business","Software & web developer","Mechatronics technician","Online store co-founder"],
@@ -356,7 +449,7 @@ cp_h:"Tune this site yourself",cp_p:"My résumé is not a static page; the color
 cp1:"🎨 Site energy color",cp2:"⚙️ Gear speed",cp3:"🌗 Display mode",cp3b:"Toggle light / dark",
 goal:"international business + technology + real products",
 f_h:"Let's get in touch",f_p:"For collaboration in business, software development or technical projects, find me on GitHub.",
-copy:"Copy GitHub link"},
+copy:"Copy GitHub link",radar_h:"My skills radar",radar_p:"My five professional sides at a glance: code, networking, mechatronics, business and financial markets — a combination few people hold together.",copy_sum:"Copy résumé summary",vcard:"Download contact card",cmd_ph:"Search: section, language, print, mode… (Ctrl+K)",mode_c:"Creative mode",mode_r:"Recruiter mode"},
 tr:{dir:"ltr",n_about:"Profil ve Eğitim",n_exp:"Deneyim",n_skills:"Yetenekler",n_lang:"Diller",n_contact:"İletişim",
 status:"Tebriz, İran · İş birliğine açık",name1:"Ata Lotfipour",name2:"Bakhshayesh Asl",
 roles:["İşletme Lisansı — Uluslararası İşletme","Yazılım ve web geliştirici","Mekatronik teknisyeni","Çevrimiçi mağaza kurucu ortağı"],
@@ -395,7 +488,7 @@ cp_h:"Bu siteyi kendin ayarla",cp_p:"Özgeçmişim statik bir sayfa değil; renk
 cp1:"🎨 Site enerji rengi",cp2:"⚙️ Dişli hızı",cp3:"🌗 Görünüm modu",cp3b:"Açık / koyu değiştir",
 goal:"uluslararası işletme + teknoloji + gerçek ürünler",
 f_h:"İletişime geçelim",f_p:"İşletme, yazılım geliştirme veya teknik projelerde iş birliği için beni GitHub'da bulun.",
-copy:"GitHub bağlantısını kopyala"}
+copy:"GitHub bağlantısını kopyala",radar_h:"Yetenek radarım",radar_p:"Beş profesyonel yönüm tek bakışta: kod, ağ, mekatronik, işletme ve finansal piyasalar — az kişinin bir arada sahip olduğu bir kombinasyon.",copy_sum:"Özgeçmiş özetini kopyala",vcard:"İletişim kartını indir",cmd_ph:"Ara: bölüm, dil, yazdır, mod… (Ctrl+K)",mode_c:"Yaratıcı mod",mode_r:"İşveren modu"}
 };
 
 let cur=localStorage.getItem("ata-lang")||"fa";
@@ -519,6 +612,133 @@ function draw(){
   requestAnimationFrame(draw);
 }
 if(!reduced)requestAnimationFrame(draw);
+
+
+/* ===== v3 novel UX ===== */
+/* recruiter / creative mode */
+const modeBtn=$("#modeBtn");
+function applyMode(compact){
+  document.body.classList.toggle("compact",compact);
+  modeBtn.textContent=compact?"🎨":"📄";
+  modeBtn.title=compact?T[cur].mode_c:T[cur].mode_r;
+  localStorage.setItem("ata-mode",compact?"compact":"creative");
+}
+modeBtn.onclick=()=>applyMode(!document.body.classList.contains("compact"));
+applyMode(localStorage.getItem("ata-mode")==="compact");
+
+/* career scrubber: tap a chapter, the timeline focuses it */
+const scrub=$("#scrub"),tlItems=[...$$(".tl > div")];
+function buildScrub(){
+  scrub.innerHTML="";
+  tlItems.forEach((item,i)=>{
+    const b=document.createElement("button");
+    b.textContent=item.querySelector("time").textContent;
+    b.onclick=()=>{
+      const was=b.classList.contains("on");
+      scrub.querySelectorAll("button").forEach(x=>x.classList.remove("on"));
+      tlItems.forEach(x=>x.classList.remove("active","dim"));
+      if(!was){
+        b.classList.add("on");
+        tlItems.forEach((x,j)=>x.classList.add(j===i?"active":"dim"));
+        item.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+      }
+    };
+    scrub.appendChild(b);
+  });
+}
+
+/* side dots follow the visible section */
+const dotLinks=[...$$("#dots a")];
+const secIO=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)dotLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));
+}),{rootMargin:"-42% 0px -52% 0px"});
+["about","experience","skills","languages","contact"].forEach(id=>{const el=document.getElementById(id);if(el)secIO.observe(el);});
+
+/* gears turn with your scroll */
+const gearsEl=$(".gears");
+if(gearsEl&&!reduced){
+  let gRaf=null;
+  addEventListener("scroll",()=>{
+    if(gRaf)return;
+    gRaf=requestAnimationFrame(()=>{gRaf=null;gearsEl.style.transform=`rotate(${scrollY*0.045}deg)`;});
+  },{passive:true});
+}
+
+/* magnetic primary buttons (fine pointer only) */
+if(finePointer&&!reduced){
+  $$(".btn.primary").forEach(btn=>{
+    btn.addEventListener("pointermove",e=>{
+      const r=btn.getBoundingClientRect();
+      btn.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.14}px,${(e.clientY-r.top-r.height/2)*.22-3}px)`;
+    },{passive:true});
+    btn.addEventListener("pointerleave",()=>btn.style.transform="");
+  });
+}
+
+/* copy summary + vCard */
+$("#sumBtn").onclick=async e=>{
+  const t=T[cur];
+  const txt=`${t.pi1v} — ${t.roles[0]} | ${t.pi3v}\n${t.ed1h}: ${t.ed1p} (${t.ed1m}) · ${t.ed2h}: ${t.ed2p} (${t.ed2m})\n${t.sum_p}\nhttps://boxserata.github.io/`;
+  try{await navigator.clipboard.writeText(txt);e.target.textContent="✓ Copied / کپی شد";}
+  catch(_){e.target.textContent="boxserata.github.io";}
+};
+$("#vcardBtn").onclick=()=>{
+  const v=["BEGIN:VCARD","VERSION:3.0","FN:Ata Lotfipour Bakhshayesh Asl",
+    "TITLE:International Business | Mechatronics | Software Development",
+    "ADR;TYPE=HOME:;;Tabriz;;;Iran","URL:https://boxserata.github.io/",
+    "URL:https://github.com/boxserata","END:VCARD"].join("\r\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([v],{type:"text/vcard"}));
+  a.download="Ata-Lotfipour.vcf";a.click();URL.revokeObjectURL(a.href);
+};
+
+/* command palette (Ctrl/Cmd+K) */
+const palette=$("#palette"),cmdInput=$("#cmdInput"),cmdList=$("#cmdList");
+function actions(){
+  const t=T[cur];
+  return [
+    {label:t.n_about,hint:"#about",run:()=>go("#about")},
+    {label:t.n_exp,hint:"#experience",run:()=>go("#experience")},
+    {label:t.n_skills,hint:"#skills",run:()=>go("#skills")},
+    {label:t.n_lang,hint:"#languages",run:()=>go("#languages")},
+    {label:t.n_contact,hint:"#contact",run:()=>go("#contact")},
+    {label:"فارسی",hint:"FA",run:()=>setLang("fa")},
+    {label:"English",hint:"EN",run:()=>setLang("en")},
+    {label:"Türkçe",hint:"TR",run:()=>setLang("tr")},
+    {label:t.cp3b,hint:"◐",run:()=>document.body.classList.toggle("light")},
+    {label:document.body.classList.contains("compact")?t.mode_c:t.mode_r,hint:"📄/🎨",run:()=>applyMode(!document.body.classList.contains("compact"))},
+    {label:t.cta3,hint:"🖨️",run:()=>window.print()},
+    {label:"GitHub",hint:"↗",run:()=>open("https://github.com/boxserata","_blank")}
+  ];
+}
+function go(sel){document.querySelector(sel)?.scrollIntoView({behavior:reduced?"auto":"smooth"});}
+let cmdSel=0;
+function renderCmd(){
+  const q=cmdInput.value.trim().toLowerCase();
+  const list=actions().filter(a=>!q||a.label.toLowerCase().includes(q));
+  cmdSel=Math.min(cmdSel,Math.max(list.length-1,0));
+  cmdList.innerHTML=list.map((a,i)=>`<li data-i="${i}" class="${i===cmdSel?"sel":""}">${a.label}<span>${a.hint}</span></li>`).join("");
+  cmdList.querySelectorAll("li").forEach((li,i)=>li.onclick=()=>{closeCmd();list[i].run();});
+  cmdList._list=list;
+}
+function openCmd(){palette.classList.add("open");cmdInput.value="";cmdInput.placeholder=T[cur].cmd_ph;cmdSel=0;renderCmd();setTimeout(()=>cmdInput.focus(),30);}
+function closeCmd(){palette.classList.remove("open");}
+$("#cmdBtn").onclick=openCmd;
+palette.addEventListener("click",e=>{if(e.target===palette)closeCmd();});
+cmdInput.addEventListener("input",()=>{cmdSel=0;renderCmd();});
+addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();palette.classList.contains("open")?closeCmd():openCmd();}
+  if(!palette.classList.contains("open"))return;
+  if(e.key==="Escape")closeCmd();
+  if(e.key==="ArrowDown"){e.preventDefault();cmdSel++;renderCmd();}
+  if(e.key==="ArrowUp"){e.preventDefault();cmdSel=Math.max(cmdSel-1,0);renderCmd();}
+  if(e.key==="Enter"){const a=cmdList._list?.[cmdSel];closeCmd();a?.run();}
+});
+
+/* rebuild scrubber + mode label on language change */
+const _setLang=setLang;
+setLang=function(l){_setLang(l);buildScrub();applyMode(document.body.classList.contains("compact"));};
+
 
 setLang(cur);
 </script>
